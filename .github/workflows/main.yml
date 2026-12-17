@@ -6,9 +6,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        choiceL: [--disable-silent-rules, --enable-verbose_lib, --enable-test_inputs, --enable-test-a-lot]
+        choiceL: [--disable-silent-rules, --enable-verbose_lib, --enable-test_inputs, --enable-test-a-lot, --enable-sincos]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Create configure
         run: |
           sudo apt-get update -y
@@ -24,13 +24,29 @@ jobs:
       - name: Test make distcheck
         if: matrix.choiceL == '--disable-silent-rules'
         run: make distcheck
+  valgrind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create configure
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install autoconf automake libtool gcc valgrind
+          autoreconf -i
+          automake
+      - name: Build libspiro
+        run: |
+          ./configure
+          make
+      - name: Run Valgrind
+        run: make check-valgrind
   macos:
     runs-on: macos-latest
     strategy:
       matrix:
         choiceM: [--disable-silent-rules, --enable-verbose_lib, --enable-test_inputs, --enable-test-a-lot]
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - name: Create configure
         run: |
           brew install autoconf automake libtool gcc

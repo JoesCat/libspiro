@@ -47,7 +47,7 @@ if HAVEVALGRIND
 	$(MAKE);
 	$(VALGRIND) --error-exitcode=1 $(builddir)/tests/unit-test
 	(for arg in $(test_programs); do \
-	$(LIBTOOL) --mode=execute $(VALGRIND) --error-exitcode=1 $(builddir)/tests/$$(arg) ; \
+	$(LIBTOOL) --mode=execute $(VALGRIND) --error-exitcode=1 $(builddir)/tests/$${arg} ; \
 	done)
 else
 	echo "install Valgrind, then run ./configure again"
