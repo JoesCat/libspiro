@@ -647,17 +647,17 @@ int test_curve(int c) {
 #if defined(DO_CALL_TEST16) || defined(DO_CALL_TEST17) || defined(DO_CALL_TEST18) || defined(DO_CALL_TEST19)
     /* run_spiro0 with various paths to test a simple arc output. */
     d[0] = -1.;
-    printf("---\ntesting run_spiro0(q) using data=path%d[].\n",c);
+    printf("---\ntesting (arcs) run_spiro0(q) using data=path%d[].\n",c);
     if ( (segs=run_spiro0(spiro,d,SPIRO_ARC_MAYBE,cl[c]))==0 ) {
-	fprintf(stderr,"error with run_spiro0(q) using data=path%d[].\n",c);
+	fprintf(stderr,"error with (arcs) run_spiro0(q) using data=path%d[].\n",c);
 	return -1;
     }
 #else
     /* Do run_spiro0 instead (these tests are far from -0.5..+0.5 */
     d[0] = -1.;
-    printf("---\ntesting run_spiro0() using data=path%d[].\n",c);
+    printf("---\ntesting (new) run_spiro0() using data=path%d[].\n",c);
     if ( (segs=run_spiro0(spiro,d,0,cl[c]))==0 ) {
-	fprintf(stderr,"error with run_spiro0() using data=path%d[].\n",c);
+	fprintf(stderr,"error (new) with run_spiro0() using data=path%d[].\n",c);
 	return -1;
     }
 #if defined(DO_CALL_TEST22) || defined(DO_CALL_TEST23)
@@ -666,9 +666,9 @@ int test_curve(int c) {
 #endif
 #else
     /* Check if run_spiro works okay (try backwards compatiblity) */
-    printf("---\ntesting run_spiro() using data=path%d[].\n",c);
+    printf("---\ntesting (old) run_spiro() using data=path%d[].\n",c);
     if ( (segs=run_spiro(spiro,cl[c]))==0 ) {
-	fprintf(stderr,"error with run_spiro() using data=path%d[].\n",c);
+	fprintf(stderr,"error with (old) run_spiro() using data=path%d[].\n",c);
 	return -1;
     }
 #endif
