@@ -87,5 +87,13 @@ jobs:
         run: ./configure
       - name: Make library
         run: make
+      - name: Check failed 14,15,16,17,18,19
+        run: |
+          tests/call-test14
+          tests/call-test15
+          tests/call-test16
+          tests/call-test17
+          tests/call-test18
+          tests/call-test19
       - name: Test library
         run: make check
