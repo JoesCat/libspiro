@@ -44,7 +44,7 @@ jobs:
     runs-on: macos-latest
     strategy:
       matrix:
-        choiceM: [--disable-silent-rules, --enable-verbose_lib, --enable-test_inputs, --enable-test-a-lot]
+        choiceM: [--enable-verbose_lib, --enable-test_inputs, --enable-test-a-lot]
     steps:
       - uses: actions/checkout@v7
       - name: Create configure
@@ -87,13 +87,17 @@ jobs:
         run: ./configure
       - name: Make library
         run: make
-      - name: Check failed 14,15,16,17,18,19
-        run: |
-          tests/call-test14
-          tests/call-test15
-          tests/call-test16
-          tests/call-test17
-          tests/call-test18
-          tests/call-test19
+      - name: Check failed 14
+        run: tests/call-test14
+      - name: Check failed 15
+        run: tests/call-test15
+      - name: Check failed 16
+        run: tests/call-test16
+      - name: Check failed 17
+        run: tests/call-test17
+      - name: Check failed 18
+        run: tests/call-test18
+      - name: Check failed 19
+        run: tests/call-test19
       - name: Test library
         run: make check
