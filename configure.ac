@@ -179,6 +179,8 @@ fi
 
 #-------------------------------------------
 # Enable input CHECK_INPUT_FINITENESS flag
+# default set to true with version 20261231.
+test_inputs=true
 AC_ARG_ENABLE([test_inputs],AS_HELP_STRING([--enable-test_inputs],[Test input values for finiteness.]),
   [case "${enableval}" in
     yes) test_inputs=true ;;
