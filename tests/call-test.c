@@ -618,7 +618,7 @@ bezctx *new_bezctx_test(void) {
 }
 
 int test_curve(int c) {
-    spiro_cp *spiro = calloc(16*sizeof(spiro_cp));
+    spiro_cp *spiro = malloc(16*sizeof(spiro_cp));
     int nextknot[17];
     double d[6];
     spiro_seg *segs = NULL;
