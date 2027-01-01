@@ -1141,7 +1141,8 @@ solve_spiro(spiro_seg *s, int n)
     sz = (size_t)(n_alloc * (sizeof(bandmat) + /* m */ \
 			     sizeof(double)  + /* v */ \
 			     sizeof(int)) + /* perm */ \
-		  nseg    *  sizeof(int)); /* jinca */
+		  nseg    *  sizeof(int) + /* jinca */ \
+		  4       *  sizeof(double)); /* align */
     if ((arena = (char *)malloc(sz)) == NULL) {
 #ifdef VERBOSE
 	fprintf(stderr, "ERROR: LibSpiro: failed to alloc memory.\n");
@@ -1150,8 +1151,12 @@ solve_spiro(spiro_seg *s, int n)
     }
     m = (bandmat *)(arena);
     v = (double *)((char *)(m) + (n_alloc * sizeof(bandmat)));
-    perm  = (int *)((char *)(v) + (n_alloc * sizeof(double)));
-    jinca = (int *)((char *)(perm) + (n_alloc * sizeof(int)));
+    i = (n_alloc + 1) & -2;
+//    perm  = (int *)((char *)(v) + (n_alloc * sizeof(double)));
+    perm  = (int *)((char *)(v) + (i * sizeof(double)));
+    i = (n_alloc + 3) & -4;
+//    jinca = (int *)((char *)(perm) + (n_alloc * sizeof(int)));
+    jinca = (int *)((char *)(perm) + (i * sizeof(int)));
     nmat = count_vec(s, jinca, nseg);
 #ifdef VERBOSE
     printf("sizes {m->v=%d, v->perm=%d, perm->jinca=%d, nmat=%d}\n", \

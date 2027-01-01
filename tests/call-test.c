@@ -618,7 +618,9 @@ bezctx *new_bezctx_test(void) {
 }
 
 int test_curve(int c) {
+    #pragma pack(push, sizeof(double))
     spiro_cp spiro[16];
+    #pragma pack(pop)
     int nextknot[17];
     double d[6];
     spiro_seg *segs = NULL;
