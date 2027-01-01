@@ -618,9 +618,7 @@ bezctx *new_bezctx_test(void) {
 }
 
 int test_curve(int c) {
-    #pragma pack(push, sizeof(double))
-    spiro_cp spiro[16];
-    #pragma pack(pop)
+    spiro_cp *spiro = calloc(16*sizeof(spiro_cp));
     int nextknot[17];
     double d[6];
     spiro_seg *segs = NULL;
@@ -637,6 +635,7 @@ int test_curve(int c) {
     printf("---\ntesting spiroreverse() using data=path%d[].\n",c);
     if ( (spiroreverse(spiro,cl[c])) ) {
 	fprintf(stderr,"error with spiroreverse() using data=path%d[].\n",c);
+	free(spiro);
 	return -1;
     }
     /* just do a visual check to verify types and points look ok. */
@@ -652,6 +651,7 @@ int test_curve(int c) {
     printf("---\ntesting (arcs) run_spiro0(q) using data=path%d[].\n",c);
     if ( (segs=run_spiro0(spiro,d,SPIRO_ARC_MAYBE,cl[c]))==0 ) {
 	fprintf(stderr,"error with (arcs) run_spiro0(q) using data=path%d[].\n",c);
+	free(spiro);
 	return -1;
     }
 #else
@@ -660,6 +660,7 @@ int test_curve(int c) {
     printf("---\ntesting (new) run_spiro0() using data=path%d[].\n",c);
     if ( (segs=run_spiro0(spiro,d,0,cl[c]))==0 ) {
 	fprintf(stderr,"error (new) with run_spiro0() using data=path%d[].\n",c);
+	free(spiro);
 	return -1;
     }
 #if defined(DO_CALL_TEST22) || defined(DO_CALL_TEST23)
@@ -671,6 +672,7 @@ int test_curve(int c) {
     printf("---\ntesting (old) run_spiro() using data=path%d[].\n",c);
     if ( (segs=run_spiro(spiro,cl[c]))==0 ) {
 	fprintf(stderr,"error with (old) run_spiro() using data=path%d[].\n",c);
+	free(spiro);
 	return -1;
     }
 #endif
@@ -733,6 +735,7 @@ int test_curve(int c) {
 	  fprintf(stderr,"Error found with run_spiro() data. Results are not the same.\n");
 	    fprintf(stderr,"expected line %d t=%c x=%g y=%g bend=%g ch=%g th=%g\n", j, \
 	      spiro[i].ty,spiro[i].x,spiro[i].y,rsp[i].b,rsp[i].ch,rsp[i].th);
+	    free(spiro);
 	    free(segs);
 	    return -2;
 	} else
@@ -767,6 +770,8 @@ int test_curve(int c) {
     printf("---\ntesting SpiroCPsToBezier2() using data=path%d[].\n",c);
     if ( SpiroCPsToBezier2(spiro,cl[c],SPIRO_ARC_MAYBE,co[c],bc)!=1 ) {
 	fprintf(stderr,"error with SpiroCPsToBezier2() using data=path%d[].\n",c);
+	free(bc);
+	free(spiro);
 	return -7;
     }
 #endif
@@ -774,6 +779,8 @@ int test_curve(int c) {
     printf("---\ntesting TaggedSpiroCPsToBezier2() using data=path%d[].\n",c);
     if ( TaggedSpiroCPsToBezier2(spiro,SPIRO_ARC_MAYBE,bc)!=1 ) {
 	fprintf(stderr,"error with TaggedSpiroCPsToBezier2() using data=path%d[].\n",c);
+	free(bc);
+	free(spiro);
 	return -8;
     }
 #endif
@@ -783,6 +790,8 @@ int test_curve(int c) {
     printf("---\ntesting TaggedSpiroCPsToBezier0() using data=path%d[].\n",c);
     if ( TaggedSpiroCPsToBezier0(spiro,bc)!=1 ) {
 	fprintf(stderr,"error with TaggedSpiroCPsToBezier0() using data=path%d[].\n",c);
+	free(bc);
+	free(spiro);
 	return -3;
     }
 #endif
@@ -792,6 +801,8 @@ int test_curve(int c) {
     printf("---\ntesting SpiroCPsToBezier0() using data=path%d[].\n",c);
     if ( SpiroCPsToBezier0(spiro,cl[c],co[c],bc)!=1 ) {
 	fprintf(stderr,"error with SpiroCPsToBezier0() using data=path%d[].\n",c);
+	free(bc);
+	free(spiro);
 	return -4;
     }
 #endif
@@ -802,6 +813,8 @@ int test_curve(int c) {
     TaggedSpiroCPsToBezier1(spiro,bc,&done);
     if ( done!=1 ) {
 	fprintf(stderr,"error with TaggedSpiroCPsToBezier1() using data=path%d[].\n",c);
+	free(bc);
+	free(spiro);
 	return -5;
     }
 #endif
@@ -812,6 +825,8 @@ int test_curve(int c) {
     SpiroCPsToBezier1(spiro,cl[c],co[c],bc,&done);
     if ( done!=1 ) {
 	fprintf(stderr,"error with SpiroCPsToBezier1() using data=path%d[].\n",c);
+	free(bc);
+	free(spiro);
 	return -6;
     }
 #if defined(DO_CALL_TEST13)
@@ -819,6 +834,8 @@ int test_curve(int c) {
     printf("---\ntesting SpiroCPsToBezier2() using data=path%d[].\n",c);
     if ( SpiroCPsToBezier2(spiro,cl[c],SPIRO_INCLUDE_LAST_KNOT,co[c],bc)!=1 ) {
 	fprintf(stderr,"error with SpiroCPsToBezier2() using data=path%d[].\n",c);
+	free(bc);
+	free(spiro);
 	return -6;
     }
 #endif
@@ -827,12 +844,16 @@ int test_curve(int c) {
     printf("---\ntesting SpiroCPsToBezier2() using data=path%d[].\n",c);
     if ( SpiroCPsToBezier2(spiro,cl[c],SPIRO_INCLUDE_LAST_KNOT,co[c],bc)!=1 ) {
 	fprintf(stderr,"error with SpiroCPsToBezier2() using data=path%d[].\n",c);
+	free(bc);
+	free(spiro);
 	return -6;
     }
     /* Check if TaggedSpiroCPsToBezier2() works okay */
     printf("---\ntesting TaggedSpiroCPsToBezier2() using data=path%d[].\n",c);
     if ( TaggedSpiroCPsToBezier2(spiro,SPIRO_INCLUDE_LAST_KNOT,bc)!=1 ) {
 	fprintf(stderr,"error with TaggedSpiroCPsToBezier2() using data=path%d[].\n",c);
+	free(bc);
+	free(spiro);
 	return -6;
     }
 #endif
@@ -849,6 +870,8 @@ int test_curve(int c) {
 	printf("---\ntesting SpiroCPsToBezier2(reverse) using data=path%d[].\n",c);
 	if ( SpiroCPsToBezier2(spiro,cl[c],SPIRO_REVERSE_SRC,co[c],bc)!=1 ) {
 	    fprintf(stderr,"error with SpiroCPsToBezier2(reverse) using data=path%d[].\n",c);
+	    free(bc);
+	    free(spiro);
 	    return -9;
 	}
     } else { /* c==25 || c==26 || c==27 */
@@ -856,6 +879,8 @@ int test_curve(int c) {
 	printf("---\ntesting TaggedSpiroCPsToBezier2(reverse) using data=path%d[].\n",c);
 	if ( TaggedSpiroCPsToBezier2(spiro,SPIRO_REVERSE_SRC,bc)!=1 ) {
 	    fprintf(stderr,"error with TaggedSpiroCPsToBezier2(reverse) using data=path%d[].\n",c);
+	    free(bc);
+	    free(spiro);
 	    return -10;
 	}
 	if (c == 27) {
@@ -863,6 +888,8 @@ int test_curve(int c) {
 	    printf("---\ntesting TaggedSpiroCPsToBezier2(reverse) using data=path%d[].\n",c);
 	    if ( TaggedSpiroCPsToBezier2(spiro,SPIRO_REVERSE_SRC|SPIRO_INCLUDE_LAST_KNOT,bc)!=1 ) {
 		fprintf(stderr,"error with TaggedSpiroCPsToBezier2(reverse) using data=path%d[].\n",c);
+		free(bc);
+		free(spiro);
 		return -10;
 	    }
 	}
@@ -870,6 +897,7 @@ int test_curve(int c) {
 #endif
 
     free(bc);
+    free(spiro);
     return 0;
 }
 #endif
