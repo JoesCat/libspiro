@@ -1,7 +1,7 @@
 # Common CPPFLAGS
 AM_CPPFLAGS = -I$(top_srcdir) -I$(top_builddir)
 
-AM_CFLAGS = -I$(top_srcdir) -I$(top_builddir) $(DEP_CFLAGS) $(BABL_CFLAGS) -lm
+AM_CFLAGS = -I$(top_srcdir) -I$(top_builddir) $(DEP_CFLAGS) $(BABL_CFLAGS) $(WCFLAGS) -lm
 
 DEPS = $(top_builddir)/libspiro.la
 

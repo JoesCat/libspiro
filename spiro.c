@@ -588,7 +588,7 @@ setup_path0(const spiro_cp *src, double *dm, int ncq, int n)
     }
 
     xmin = xmax = src[0].x; ymin = ymax = src[0].y;
-    for (i = 0; i < n; i++) {
+    for (i = 1; i < n; i++) {
 	if (src[i].ty != 'z' && src[i].ty != 'h') {
 	    if (src[i].x < xmin) xmin = src[i].x; else
 	    if (src[i].x > xmax) xmax = src[i].x;
